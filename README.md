@@ -1,6 +1,6 @@
 # SwTimer
  
-A small software timer library in C for microcontrollers. It does not depend on any chip or HAL. It only needs a 1 ms tick function.
+A small software timer library in C for microcontrollers. It does not depend on any chip or HAL. It only needs a function that returns the time in ms. You give this function to `SwTimer_init()`.
  
 ## Features
  
@@ -41,7 +41,7 @@ int main(void)
 | Function | Description |
 |----------|-------------|
 | `SwTimer_init(getter)` | Sets the tick function. Call it once at startup. |
-| `SwTimer_create(type, periodMs, callback)` | Creates a timer. The timer is stopped. Returns `NULL` if it fails. |
+| `SwTimer_create(type, periodMs, callback)` | Creates a stopped timer. Returns `NULL` on failure.. |
 | `SwTimer_start(timer)` | Starts the timer. If it is already running, nothing happens. |
 | `SwTimer_stop(timer)` | Stops the timer. |
 | `SwTimer_process()` | Runs the timers that are finished. Call it in the main loop. |
